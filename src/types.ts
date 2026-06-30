@@ -147,6 +147,7 @@ export interface UserStats {
     hasPromptedNotifications: boolean;
   };
   favoriteTeam?: string;
+  favoriteDriverId?: string;
   hasCompletedOnboarding?: boolean;
   driverCardUrl?: string;
   lastRegenerationTimestamp?: number;
@@ -342,7 +343,7 @@ export interface BingoHistory {
   [raceRound: string]: BingoCard;
 }
 
-export type RumourCategory = 
+export type RumourCategory =
   | "driver_move"
   | "contract_ext"
   | "team_politics"
@@ -351,12 +352,8 @@ export type RumourCategory =
   | "new_team"
   | "engine_deal";
 
-export type RumourReliability = 
-  | "whisper"
-  | "paddock"
-  | "credible"
-  | "confirmed"
-  | "denied";
+export type RumourReliability =
+  "whisper" | "paddock" | "credible" | "confirmed" | "denied";
 
 export type RumourStatus = "active" | "confirmed" | "denied" | "expired";
 
@@ -417,7 +414,14 @@ export interface ArchiveBrief {
   title: string;
   subtitle: string;
   era: string;
-  category: "technical" | "championship" | "team" | "rivalry" | "comeback" | "tragedy" | "moment";
+  category:
+    | "technical"
+    | "championship"
+    | "team"
+    | "rivalry"
+    | "comeback"
+    | "tragedy"
+    | "moment";
   totalCards: number;
   coverColour: string;
   unlockRequirement: {
